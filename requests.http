@@ -1,0 +1,110 @@
+### Reset counter
+POST http://localhost:8080/admin/reset
+
+### Admin metrics
+GET http://localhost:8080/admin/metrics
+
+### Health check
+GET http://localhost:8080/api/healthz
+
+###
+GET http://localhost:8080/app/assets/logo.png
+--------------------------------------------------------
+
+### Valid chirp
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Hello Chirpy!"
+}
+
+### Too long chirp
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+}
+
+--------
+### Valid chirp with profane word
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "This is a kerfuffle opinion I need to share with the world"
+}
+
+### Valid chirp without profane word
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Hello Chirpy!"
+}
+-------------------------
+### Chirp too long (should trigger error handler)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. هذا النص طويل جداً ومفروض يتجاوز 140 حرف عشان يختبر الـ error handler."
+}
+
+### Chirp with profane word (should clean it)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "This is a kerfuffle opinion I need to share with the world"
+}
+
+### Valid chirp (should return cleanedBody as is)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Hello Chirpy!"
+}
+-------------------------------------
+### Chirp too long (should trigger BadRequestError → 400)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. هذا النص طويل جداً ومفروض يتجاوز 140 حرف عشان يختبر الـ BadRequestError."
+}
+
+### Chirp with profane word (should clean it → 200)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "This is a kerfuffle opinion I need to share with the world"
+}
+
+### Valid chirp (should return cleanedBody as is → 200)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "body": "Hello Chirpy!"
+}
+
+### Invalid chirp body (should trigger BadRequestError → 400)
+POST http://localhost:8080/api/validate_chirp
+Content-Type: application/json
+
+{
+  "text": "Missing body field"
+}
+-----------------------------
+###
+POST http://localhost:8080/api/chirps
+Content-Type: application/json
+
+{
+  "body": "Hello, world!",
+  "userId": "5685f64d-ea29-44cb-b411-77982c858df1"
+}
